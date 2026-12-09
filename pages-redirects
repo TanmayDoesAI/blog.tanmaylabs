@@ -1,0 +1,24 @@
+---
+# Cloudflare Pages redirect rules, written to _site/_redirects (Pages reads it; it is never served).
+# Since 2026-12-09 the posts live on the main site (tanmaylabs.me/writing/<slug>/, built by
+# portfolio/ops/build-v2.py from this blog's _site). Old blog links are published in many places,
+# so each one gets a permanent redirect. The slug rule must match build-v2.py's slugify():
+# lowercase, runs of anything but a-z0-9 become "-". The Tool Selection Lab methodology page
+# and the assets are not redirected; the new site links to them here.
+permalink: /_redirects
+layout: null
+sitemap: false
+---
+/ https://tanmaylabs.me/writing/ 301
+/index.html https://tanmaylabs.me/writing/ 301
+/page:num/ https://tanmaylabs.me/writing/ 301
+/about/ https://tanmaylabs.me/ 301
+/about https://tanmaylabs.me/ 301
+/topics/ https://tanmaylabs.me/writing/ 301
+/topics https://tanmaylabs.me/writing/ 301
+/search/ https://tanmaylabs.me/writing/ 301
+/search https://tanmaylabs.me/writing/ 301
+/feed.xml https://tanmaylabs.me/feed.xml 301
+{% for post in site.posts %}{% assign slug = post.slug | slugify %}{% assign trim = post.url.size | minus: 1 %}{{ post.url }} https://tanmaylabs.me/writing/{{ slug }}/ 301
+{{ post.url | slice: 0, trim }} https://tanmaylabs.me/writing/{{ slug }}/ 301
+{% endfor %}
